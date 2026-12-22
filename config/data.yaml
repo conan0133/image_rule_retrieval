@@ -1,0 +1,25 @@
+judge_jsonl: /data/zhaoly/RAG/rag_code/os_20261013_morphology_classify/rag_result/sum_judge/all_judged.jsonl
+kept_refs: /data/zhaoly/OSpdf/kanskis-clinical-ophthalmology/processed/grader/fullbook_20261109_040804/evaluation/kept_rule_refs.json
+graded_root: /data/zhaoly/OSpdf/kanskis-clinical-ophthalmology/processed/grader/fullbook_20261109_040804/evaluation/graded
+mapping_csv: /data/zhaoly/classify/data/disease_mapping_v1/targeted_11_disease_v2/target_name_mapping.csv
+mapping_script: /data/zhaoly/classify/data/disease_mapping_v1/targeted_mapping_v2.py
+source_labels: /data/zhaoly/classify/data/disease_mapping_v1/source_label_records.csv
+image_roots:
+  - /data/zhaoly/data/Oph_imgtxt_dataset
+output_dir: outputs/prepared
+expected_rules: 5057
+expected_decisions:
+  strong support: 7013
+  weak support: 15718
+  related but nonsupportive: 24609
+  insufficient information: 2639
+  contradictory: 889
+  model error: 7
+weights: {strong: 1.0, weak: 0.5, review_multiplier: 0.25}
+exclude_review_from_C: false
+accepted_quote_status: [exact, repaired_exact]
+seed: 20261210
+split_ratios: [0.70, 0.15, 0.15]
+# These paths are conservative document-container grouping, NOT asserted PMC IDs.
+# Drop a _partN suffix so fragments of the same source document stay together.
+article_path_grouping: true

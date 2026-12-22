@@ -1,0 +1,17 @@
+default_device: cuda:0
+models:
+  eyeclip:
+    implementation: /data/zhaoly/EyeCLIP
+    checkpoint: weights/eyeclip_official_202602.pt
+    official_url: https://github.com/Michi-3000/EyeCLIP
+    checkpoint_version: official_2026_02_text_encoder_fix
+    context_length: 77
+    feature_dim: 512
+    python: /data/zhaoly/anaconda3/envs/biomedclip/bin/python
+  biomedclip:
+    snapshot: /data/zhaoly/.cache/huggingface/hub/models--microsoft--BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/snapshots/9f341de24bfb00180f1b847274256e9b65a3a32e
+    tokenizer_snapshot: /data/zhaoly/.cache/huggingface/hub/models--microsoft--BiomedNLP-BiomedBERT-base-uncased-abstract/snapshots/d673b8835373c6fa116d6d8006b33d48734e305d
+    checkpoint_version: 9f341de24bfb00180f1b847274256e9b65a3a32e
+    context_length: 256
+    feature_dim: 512
+    python: /data/zhaoly/anaconda3/envs/biomedclip/bin/python
